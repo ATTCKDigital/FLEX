@@ -2,6 +2,14 @@
 
 All notable changes to FLEX. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and FLEX uses [Semantic Versioning](https://semver.org/). Upgrade steps for every breaking change: [UPGRADING.md](UPGRADING.md).
 
+## [5.10.3] - 2026-12-16
+
+The date is the release date; the `v5.10.3` tag is applied to the merge commit on `develop`. Patch release, no upgrade steps.
+
+### Fixed
+
+- **Rows sometimes showed another row's background.** The row block gave each row a random `data-section-id` between 10 and 1000 and scoped its background CSS to that id, so on long pages two rows could draw the same id and one row's background-color rule applied to both (seen as dark text on a dark band). Each row's id now starts with a per-request counter followed by three random digits, so ids are unique on the page, as column ids already were. File: `gutenberg/blocks/block_row/row.php`.
+
 ## [5.10.2] - 2026-11-11
 
 The date is the release date; the `v5.10.2` tag is applied to the merge commit on `develop`. Patch release, no upgrade steps.
