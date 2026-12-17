@@ -45,7 +45,11 @@ function register_row_block() {
  * Server rendering for /blocks/row
  */
 function render_row_block($attributes, $content) {
-	$sectionDataId = mt_rand(10,1000);
+	// Unique per row on the page: the row's background CSS is scoped to this id,
+	// so two rows sharing a random id would swap backgrounds.
+	static $rowCounter = 0;
+	$rowCounter++;
+	$sectionDataId = $rowCounter . mt_rand(100,999);
 	$class = 'component-row';
 	$class .= ' ' . $attributes['className'];
 	$class .= $attributes['reverseMobile'] ? ' component-row-reverse-mobile' : '';
