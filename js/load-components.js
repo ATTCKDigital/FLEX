@@ -34,6 +34,7 @@ import VideoPopup from '../components/component_video-popup/video-popup';
 
 // Gutenberg block components
 import AnimatedGif from '../gutenberg/blocks/block_animated-gif/swap-gif';
+import ColorSwatcher from '../gutenberg/blocks/block_color-swatcher/swatcher';
 import PopupController from '../gutenberg/blocks/block_popup/popup-controller';
 import Video from '../gutenberg/blocks/block_video/play-video';
 import VideoThumb from '../gutenberg/components/gb-component_background-options/video-thumb';
@@ -50,6 +51,7 @@ FLEX.Components = Object.assign(
 		AnimatedGif,
 		Bookmark,
 		Carousel,
+		ColorSwatcher,
 		CopyLink,
 		CF7,
 		GDPR,

@@ -2,6 +2,25 @@
 
 All notable changes to FLEX. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and FLEX uses [Semantic Versioning](https://semver.org/). Upgrade steps for every breaking change: [UPGRADING.md](UPGRADING.md).
 
+## [5.11.0] - 2026-12-17
+
+The date is the release date; the `v5.11.0` tag is applied to the merge commit on `develop`. This is a minor release. It adds the **Color swatcher** block. Stored markup of existing blocks is unchanged, so existing content stays valid. A child build must import the block's SCSS (see [UPGRADING.md](UPGRADING.md#v5110)).
+
+### Added
+
+- **`flexlayout/color-swatcher` block (title "Color swatcher").** A dynamic block (`save: null`, apiVersion 3, `block.json`) that shows a row of product forms in one color, with a row of round color swatches underneath. Hovering a swatch previews that color (can be turned off); click, tap, Space or Enter selects it; arrow, Home and End keys move the selection (ARIA radio group, roving tabindex). Changes crossfade over 200 ms (none under `prefers-reduced-motion`). Every color is preloaded on the first pointer or focus contact; a swap waits at most 400 ms for images to decode. Each image's alt text names the form and the color ("Flare in Damask Blue"); the swatches have no visible label, and the color name is the swatch's accessible name.
+- **Editor:** Forms and Colors lists (name, key, move, remove; a color has a swatch image and/or hex), a forms × colors image grid, and a multi-select upload that fills the grid by filename (`<form>-<color>`, longest color match wins, `-scaled` and `-WxH` suffixes ignored) with per-cell manual override. Settings: color shown first, hover preview, phone columns (1–6, default 3), accessible label, plus the shared border, margin, padding and data-component-name option sets.
+- **Server render:** only colors with an image for every form are shown; the first color is shown when the chosen default is missing. Without JavaScript the first color renders and the swatch row stays hidden.
+- Files: `gutenberg/blocks/block_color-swatcher/` (`edit/`, `render/`, `swatcher.js`, `_color-swatcher.scss`, `_color-swatcher-inspector.scss`); registered in `blocks.js`, `config/theme-configs/flex-layout-system.php`, the default `config/global-variables/blocks.php` and `js/load-components.js` (component `ColorSwatcher`).
+
+### Changed
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
 ## [5.10.3] - 2026-12-16
 
 The date is the release date; the `v5.10.3` tag is applied to the merge commit on `develop`. Patch release, no upgrade steps.

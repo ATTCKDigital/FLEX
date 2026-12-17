@@ -10,6 +10,7 @@ $blocks = array(
 	'flexlayout/row', // REQUIRED
 	'flexlayout/animated-gif',
 	'flexlayout/button',
+	'flexlayout/color-swatcher',
 	'flexlayout/feed',
 	'flexlayout/heading',
 	'flexlayout/hr',
