@@ -2,7 +2,15 @@
 
 Every breaking change in a FLEX major release and what a FLEX child theme must do about it. Newest release first; move one major version at a time.
 
-Contents: [v5.10.0](#v5100) · [v5.9.0](#v590) · [v5.8.0](#v580) · [v5.7.0](#v570) · [v5.6.0](#v560) · [v5.5.0](#v550) · [v5.4.0](#v540) · [v5.3.0](#v530) · [v5.2.0](#v520) · [v5.0.0](#v500) · [v3 → v4.0.0](#v3--v400): [Pin v3.4.0 first](#pin-v340-first) · [Node 24](#node-24) · [FLEX no longer builds anything](#flex-no-longer-builds-anything) · [Reference child build](#reference-child-build) · [Build contract](#build-contract) · [Enqueue changes](#enqueue-changes) · [Customizer colors are printed at runtime](#customizer-colors-are-printed-at-runtime) · [jQuery, lodash and editor globals](#jquery-lodash-and-editor-globals) · [Removed packages and IE polyfills](#removed-packages-and-ie-polyfills) · [Sass](#sass) · [Font Awesome 6.7.2](#font-awesome-672) · [Removed and deprecated files](#removed-and-deprecated-files) · [Lint presets](#lint-presets) · [Git housekeeping](#git-housekeeping) · [Known issues](#known-issues)
+Contents: [v5.11.0](#v5110) · [v5.10.0](#v5100) · [v5.9.0](#v590) · [v5.8.0](#v580) · [v5.7.0](#v570) · [v5.6.0](#v560) · [v5.5.0](#v550) · [v5.4.0](#v540) · [v5.3.0](#v530) · [v5.2.0](#v520) · [v5.0.0](#v500) · [v3 → v4.0.0](#v3--v400): [Pin v3.4.0 first](#pin-v340-first) · [Node 24](#node-24) · [FLEX no longer builds anything](#flex-no-longer-builds-anything) · [Reference child build](#reference-child-build) · [Build contract](#build-contract) · [Enqueue changes](#enqueue-changes) · [Customizer colors are printed at runtime](#customizer-colors-are-printed-at-runtime) · [jQuery, lodash and editor globals](#jquery-lodash-and-editor-globals) · [Removed packages and IE polyfills](#removed-packages-and-ie-polyfills) · [Sass](#sass) · [Font Awesome 6.7.2](#font-awesome-672) · [Removed and deprecated files](#removed-and-deprecated-files) · [Lint presets](#lint-presets) · [Git housekeeping](#git-housekeeping) · [Known issues](#known-issues)
+
+## v5.11.0
+
+FLEX v5.11.0 adds the **Color swatcher** block (`flexlayout/color-swatcher`). Nothing breaks if you do nothing; to use the block, a child theme must:
+
+1. **Enable it** in the child's `config/global-variables/blocks.php`: `'flexlayout/color-swatcher'`.
+2. **Import the SCSS:** `block_color-swatcher/_color-swatcher.scss` in `style.scss` and `editor-canvas.scss`, and `block_color-swatcher/_color-swatcher-inspector.scss` in `admin.scss` (chrome).
+3. **Check:** build with 0 errors and 0 warnings, and keep `main.js` within your budget.
 
 ## v5.10.0
 

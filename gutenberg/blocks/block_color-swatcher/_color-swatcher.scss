@@ -1,0 +1,135 @@
+// Color swatcher block (flexlayout/color-swatcher): front end and editor canvas.
+// Forms sit in one row from tablet portrait up and in
+// --color-swatcher-columns-phone columns below it. Swatches are 44 px touch
+// targets around a 34 px circle.
+
+.component-color-swatcher {
+	--color-swatcher-gap: 24px;
+	--color-swatcher-dot: 34px;
+	--color-swatcher-target: 44px;
+	--color-swatcher-ring: #1d1d1d;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 32px;
+
+	&__forms {
+		display: grid;
+		grid-template-columns: repeat(var(--color-swatcher-columns-phone, 3), minmax(0, 1fr));
+		gap: var(--color-swatcher-gap);
+		align-items: center;
+		justify-items: center;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 768px) {
+			grid-template-columns: repeat(var(--color-swatcher-forms, 6), minmax(0, 1fr));
+		}
+	}
+
+	&__form {
+		display: flex;
+		justify-content: center;
+		margin: 0;
+		padding: 0;
+
+		&::before {
+			content: none;
+		}
+	}
+
+	&__image {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		transition: opacity 200ms ease;
+
+		.is-changing & {
+			opacity: 0;
+		}
+	}
+
+	&__swatches {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px;
+
+		// Twelve swatches wrap as two even rows of six on phones.
+		@media (max-width: 767px) {
+			max-width: calc(6 * var(--color-swatcher-target) + 5 * 4px);
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__swatch {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--color-swatcher-target);
+		height: var(--color-swatcher-target);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		cursor: pointer;
+
+		&::before {
+			content: "";
+			position: absolute;
+			width: var(--color-swatcher-dot);
+			height: var(--color-swatcher-dot);
+			border-radius: 50%;
+			background: var(--swatch-color, #ccc);
+			box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+		}
+
+		img {
+			position: relative;
+			width: var(--color-swatcher-dot);
+			height: var(--color-swatcher-dot);
+			border-radius: 50%;
+			object-fit: cover;
+			box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+			transition: transform 150ms ease;
+		}
+
+		&:hover img {
+			transform: scale(1.08);
+		}
+
+		&[aria-checked="true"]::after {
+			content: "";
+			position: absolute;
+			width: calc(var(--color-swatcher-dot) + 8px);
+			height: calc(var(--color-swatcher-dot) + 8px);
+			border-radius: 50%;
+			box-shadow: 0 0 0 2px var(--color-swatcher-ring);
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--color-swatcher-ring);
+			outline-offset: 2px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__image,
+		&__swatch img {
+			transition: none;
+		}
+	}
+}
